@@ -1,0 +1,165 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Batch Details - Coaching Class Management System{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                {{ batch[1] }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Batch details and students
+            </p>
+        </div>
+
+        <a href="/add_student?batch_id={{ batch[0] }}" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill me-2"></i>
+            Add Student
+        </a>
+
+    </div>
+
+
+    <!-- Batch Information -->
+    <div class="card border-0 shadow-sm mb-4"
+         style="border-radius: 16px;">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Batch Information
+            </h5>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <small class="text-muted">Batch Name</small>
+                    <div class="fw-semibold mt-1">
+                        {{ batch[1] }}
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Subject</small>
+                    <div class="fw-semibold mt-1">
+                        {{ batch[2] }}
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-muted">Time</small>
+                    <div class="fw-semibold mt-1">
+                        {{ batch[3] }} - {{ batch[4] }}
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <small class="text-muted">Description</small>
+                    <div class="mt-1">
+                        {{ batch[5] or 'No description available.' }}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Students -->
+    <div class="card border-0 shadow-sm"
+         style="border-radius: 16px;">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        Students in this Batch
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Total Students: {{ students|length }}
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {{ student[1] }}
+                            </td>
+
+                            <td>
+                                {{ student[2] }}
+                            </td>
+
+                            <td>
+                                {{ student[3] }}
+                            </td>
+
+                            <td>
+                                {{ student[4] }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4"
+                                class="text-center py-5">
+
+                                <i class="bi bi-people fs-1 text-muted"></i>
+
+                                <p class="text-muted mt-3 mb-0">
+                                    No students assigned to this batch yet.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Add Batch - Coaching Class Management System{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Add New Batch</h2>
+        <p class="text-muted mb-0">
+            Add a new coaching class batch.
+        </p>
+    </div>
+
+
+    <!-- Form Card -->
+    <div class="card border-0 shadow-sm"
+         style="border-radius: 16px;">
+
+        <div class="card-body p-4">
+
+            <form method="POST" action="/add_batch">
+
+                <div class="row g-4">
+
+                    <!-- Batch Name -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Batch Name
+                        </label>
+
+                        <input type="text"
+                               name="batch_name"
+                               class="form-control"
+                               placeholder="Enter batch name"
+                               required>
+
+                    </div>
+
+
+                    <!-- Subject -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Subject
+                        </label>
+
+                        <input type="text"
+                               name="subject"
+                               class="form-control"
+                               placeholder="Enter subject"
+                               required>
+
+                    </div>
+
+
+                    <!-- Start Time -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Start Time
+                        </label>
+
+                        <input type="time"
+                               name="start_time"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <!-- End Time -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            End Time
+                        </label>
+
+                        <input type="time"
+                               name="end_time"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="col-12">
+
+                        <label class="form-label fw-semibold">
+                            Description
+                        </label>
+
+                        <textarea name="description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Enter batch description"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add Batch
+
+                    </button>
+
+
+                    <a href="/batches"
+                       class="btn btn-secondary ms-2">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

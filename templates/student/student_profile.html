@@ -1,0 +1,408 @@
+{% extends "student/base.html" %}
+
+{% block title %}My Profile | Student Portal{% endblock %}
+
+{% block content %}
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">My Profile</h2>
+    <p class="text-muted mb-0">
+        Update your personal and academic information.
+    </p>
+</div>
+
+
+<div class="row g-4">
+
+    <!-- Profile Summary -->
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow-sm"
+             style="border-radius:16px;">
+
+            <div class="card-body text-center p-4">
+
+                {% if student[9] %}
+
+                    <img src="/static/uploads/{{ student[9] }}"
+                         class="rounded-circle mb-3"
+                         style="width:120px;height:120px;object-fit:cover;">
+
+                {% else %}
+
+                    <div class="mx-auto mb-3 rounded-circle d-flex
+                                align-items-center justify-content-center"
+                         style="width:120px;height:120px;
+                                background:#dbeafe;
+                                color:#2563eb;
+                                font-size:45px;">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                {% endif %}
+
+
+                <h4 class="fw-bold mb-1">
+                    {{ student[1] }}
+                </h4>
+
+                <p class="text-muted mb-3">
+                    {{ student[4] }}
+                </p>
+
+                <span class="badge rounded-pill px-3 py-2"
+                      style="background:#dcfce7;color:#15803d;">
+
+                    <i class="fa-solid fa-circle-check me-1"></i>
+                    Active Student
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- About -->
+
+        <div class="card border-0 shadow-sm mt-4"
+             style="border-radius:16px;">
+
+            <div class="card-body p-4">
+
+                <h6 class="fw-bold mb-3">
+
+                    <i class="fa-solid fa-circle-info text-primary me-2"></i>
+                    About Me
+
+                </h6>
+
+                <p class="text-muted mb-0">
+
+                    {% if student[8] %}
+                        {{ student[8] }}
+                    {% else %}
+                        Add a short bio about yourself.
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Edit Profile Form -->
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow-sm"
+             style="border-radius:16px;">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="rounded-3 p-3 me-3"
+                         style="background:#dbeafe;color:#2563eb;">
+
+                        <i class="fa-solid fa-user-pen fa-lg"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h5 class="fw-bold mb-1">
+                            Personal Information
+                        </h5>
+
+                        <small class="text-muted">
+                            Edit your registered information
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM -->
+
+                <form method="POST" action="/student_profile">
+
+                    <div class="row g-4">
+
+                        <!-- Name -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                value="{{ student[1] }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ student[2] }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Mobile -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="text"
+                                name="phone"
+                                class="form-control"
+                                value="{{ student[3] }}"
+                            >
+
+                        </div>
+
+
+                        <!-- Course -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Course
+                            </label>
+
+                            <input
+                                type="text"
+                                name="course"
+                                class="form-control"
+                                value="{{ student[4] }}"
+                            >
+
+                        </div>
+
+
+                        <!-- DOB -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Date of Birth
+                            </label>
+
+                            <input
+                                type="date"
+                                name="dob"
+                                class="form-control"
+                                value="{{ student[6] if student[6] else '' }}"
+                            >
+
+                        </div>
+
+
+                        <!-- Gender -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Gender
+                            </label>
+
+                            <select name="gender"
+                                    class="form-select">
+
+                                <option value="">
+                                    Select Gender
+                                </option>
+
+                                <option value="Male"
+                                    {% if student[7] == "Male" %}
+                                        selected
+                                    {% endif %}>
+                                    Male
+                                </option>
+
+                                <option value="Female"
+                                    {% if student[7] == "Female" %}
+                                        selected
+                                    {% endif %}>
+                                    Female
+                                </option>
+
+                                <option value="Other"
+                                    {% if student[7] == "Other" %}
+                                        selected
+                                    {% endif %}>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Bio -->
+
+                        <div class="col-12">
+
+                            <label class="form-label fw-semibold">
+                                Bio
+                            </label>
+
+                            <textarea
+                                name="bio"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Write something about yourself..."
+                            >{{ student[8] if student[8] else '' }}</textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Buttons -->
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <a href="/student_dashboard"
+                           class="btn btn-light border px-4">
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary px-4">
+
+                            <i class="fa-solid fa-floppy-disk me-2"></i>
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Change Password -->
+
+<div class="card border-0 shadow-sm mt-4">
+    <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-1">
+            Change Password
+        </h5>
+
+        <p class="text-muted mb-4">
+            Update your student account password.
+        </p>
+
+        <form method="POST" action="/change_password">
+
+            <div class="row g-3">
+
+                <!-- Current Password -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">
+                        Current Password
+                    </label>
+
+                    <input type="password"
+                           name="current_password"
+                           class="form-control"
+                           placeholder="Enter current password"
+                           required>
+                </div>
+
+                <!-- New Password -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">
+                        New Password
+                    </label>
+
+                    <input type="password"
+                           name="new_password"
+                           class="form-control"
+                           placeholder="Enter new password"
+                           required>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">
+                        Confirm Password
+                    </label>
+
+                    <input type="password"
+                           name="confirm_password"
+                           class="form-control"
+                           placeholder="Confirm new password"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-4">
+                <i class="bi bi-key-fill me-2"></i>
+                Change Password
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

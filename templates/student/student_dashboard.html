@@ -1,0 +1,370 @@
+{% extends "student/base.html" %}
+
+{% block title %}Dashboard | Student Portal{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="mb-4">
+    <div class="card border-0 shadow-sm"
+         style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; border-radius: 16px;">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <p class="mb-2 opacity-75">
+                        Student Dashboard
+                    </p>
+
+                    <h2 class="fw-bold mb-2">
+                        Welcome back, {{ student[0] }}! 👋
+                    </h2>
+
+                    <p class="mb-0 opacity-75">
+                        Track your learning progress, attendance,
+                        projects and certifications from one place.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-4 mt-md-0">
+
+                    <i class="fa-solid fa-graduation-cap"
+                       style="font-size: 80px; opacity: 0.15;">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Statistics -->
+<div class="row g-4 mb-4">
+
+    <!-- Course -->
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius: 14px;">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                       <p class="text-muted mb-2 small">
+                            My Batch
+                        </p>
+
+                        <h4 class="fw-bold mb-1">
+                            {{ student[2] or 'Not Assigned' }}
+                        </h4>
+
+                        <small class="text-muted">
+                            Current batch
+                        </small>
+
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                         style="background:#dbeafe; color:#2563eb;">
+
+                        <i class="fa-solid fa-users fa-lg"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Attendance -->
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius: 14px;">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-2 small">
+                            Attendance
+                        </p>
+
+                        <h4 class="fw-bold mb-1">
+                            {{ attendance_percentage }}%
+                        </h4>
+
+                        <small class="text-muted">
+                            Overall attendance
+                        </small>
+
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                         style="background:#dcfce7; color:#16a34a;">
+
+                        <i class="fa-solid fa-calendar-check fa-lg"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Projects -->
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius: 14px;">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-2 small">
+                            Projects
+                        </p>
+
+                        <h4 class="fw-bold mb-1">
+                            {{ total_projects }}
+                        </h4>
+
+                        <small class="text-muted">
+                            Assigned projects
+                        </small>
+
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                         style="background:#fef3c7; color:#d97706;">
+
+                        <i class="fa-solid fa-folder-open fa-lg"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Tests -->
+    <div class="col-lg-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100"
+            style="border-radius: 14px;">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Tests
+                        </p>
+
+                        <h4 class="fw-bold mb-1">
+                            {{ total_tests }}
+                        </h4>
+
+                        <small class="text-muted">
+                            Total tests
+                        </small>
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                        style="background:#ede9fe; color:#7c3aed;">
+
+                        <i class="fa-solid fa-pen-to-square fa-lg"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Quick Access -->
+<div class="card border-0 shadow-sm"
+     style="border-radius: 14px;">
+
+    <div class="card-body p-4">
+
+        <div class="mb-4">
+
+            <h5 class="fw-bold mb-1">
+                Quick Access
+            </h5>
+
+            <p class="text-muted small mb-0">
+                Access your important student services.
+            </p>
+
+        </div>
+
+
+        <div class="row g-3">
+
+            <!-- Profile -->
+            <div class="col-lg-3 col-md-6">
+
+                <a href="/student_profile"
+                   class="text-decoration-none">
+
+                    <div class="p-3 rounded-3 border"
+                         style="transition:0.2s;">
+
+                        <i class="fa-solid fa-user text-primary mb-3 fa-lg"></i>
+
+                        <h6 class="fw-bold text-dark mb-1">
+                            My Profile
+                        </h6>
+
+                        <small class="text-muted">
+                            View your personal information
+                        </small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Attendance -->
+            <div class="col-lg-3 col-md-6">
+
+                <a href="/student_attendance"
+                   class="text-decoration-none">
+
+                    <div class="p-3 rounded-3 border">
+
+                        <i class="fa-solid fa-calendar-check text-success mb-3 fa-lg"></i>
+
+                        <h6 class="fw-bold text-dark mb-1">
+                            Attendance
+                        </h6>
+
+                        <small class="text-muted">
+                            Check attendance history
+                        </small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Projects -->
+            <div class="col-lg-3 col-md-6">
+
+                <a href="/student_projects"
+                   class="text-decoration-none">
+
+                    <div class="p-3 rounded-3 border">
+
+                        <i class="fa-solid fa-folder-open text-warning mb-3 fa-lg"></i>
+
+                        <h6 class="fw-bold text-dark mb-1">
+                            Projects
+                        </h6>
+
+                        <small class="text-muted">
+                            View assigned projects
+                        </small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Certifications -->
+            <div class="col-lg-3 col-md-6">
+
+                <a href="/student_certifications"
+                   class="text-decoration-none">
+
+                    <div class="p-3 rounded-3 border">
+
+                        <i class="fa-solid fa-award text-danger mb-3 fa-lg"></i>
+
+                        <h6 class="fw-bold text-dark mb-1">
+                            Certifications
+                        </h6>
+
+                        <small class="text-muted">
+                            View your certificates
+                        </small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Grades -->
+            <div class="col-lg-3 col-md-6">
+
+                <a href="/student_grades"
+                class="text-decoration-none">
+
+                    <div class="p-3 rounded-3 border">
+
+                        <i class="fa-solid fa-chart-column text-primary mb-3 fa-lg"></i>
+
+                        <h6 class="fw-bold text-dark mb-1">
+                            Grades
+                        </h6>
+
+                        <small class="text-muted">
+                            View your test marks and grades
+                        </small>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

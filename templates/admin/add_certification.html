@@ -1,0 +1,107 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Add Certification{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">Add Certification</h2>
+    <p class="text-muted mb-0">
+        Add a certification for all students.
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm" style="border-radius:16px;">
+
+    <div class="card-body p-4">
+
+        <form method="POST">
+
+            <div class="row g-4">
+
+                <!-- Certificate Name -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Certificate Name
+                    </label>
+
+                    <input type="text"
+                           name="certificate_name"
+                           class="form-control"
+                           placeholder="Enter certificate name"
+                           required>
+
+                </div>
+
+
+                <!-- Technology -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Technology
+                    </label>
+
+                    <input type="text"
+                           name="technology"
+                           class="form-control"
+                           placeholder="Example: Python, HTML, CSS">
+
+                </div>
+
+
+                <!-- Issue Date -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Issue Date
+                    </label>
+
+                    <input type="date"
+                           name="issue_date"
+                           class="form-control">
+
+                </div>
+
+
+                <!-- Certificate Link -->
+                <div class="col-12">
+
+                    <label class="form-label fw-semibold">
+                        Certificate Link
+                    </label>
+
+                    <input type="text"
+                           name="certificate_link"
+                           class="form-control"
+                           placeholder="Enter certificate link or file name">
+
+                </div>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+                <a href="/certifications"
+                   class="btn btn-light border px-4">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary px-4">
+
+                    <i class="fa-solid fa-plus me-2"></i>
+                    Add Certification
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

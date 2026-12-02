@@ -1,0 +1,899 @@
+{% extends "website/base.html" %}
+
+{% block title %}
+Home - Student Management System
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="hero-badge">
+                    <i class="bi bi-stars me-2"></i>
+                    Smart Coaching Management
+                </span>
+
+                <h1 class="hero-title mt-3">
+                    Manage Your Coaching Classes
+                    <span>Smarter & Faster.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Manage students, batches, attendance, tests,
+                    projects and certifications from one simple
+                    and powerful platform.
+                </p>
+
+                <div class="mt-4">
+
+                    <a href="/student_login"
+                       class="btn btn-primary btn-lg me-2">
+                        <i class="bi bi-person-circle me-2"></i>
+                        Student Login
+                    </a>
+
+                    <a href="/admin_login"
+                       class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-shield-lock me-2"></i>
+                        Admin Login
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-5 text-center mt-5 mt-lg-0">
+
+                <div class="hero-icon">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= STATS SECTION ================= -->
+
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <h4>Student Management</h4>
+
+                    <p>
+                        Manage student information
+                        easily and efficiently.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+
+                    <h4>Attendance Tracking</h4>
+
+                    <p>
+                        Track attendance and
+                        view attendance percentage.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <h4>Secure Access</h4>
+
+                    <p>
+                        Separate secure login for
+                        students and administrators.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-badge">
+                Our Features
+            </span>
+
+            <h2 class="section-title">
+                Everything You Need
+            </h2>
+
+            <p class="section-text">
+                A complete management system designed
+                for coaching classes.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Student Management -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-person-lines-fill"></i>
+                    </div>
+
+                    <h4>Student Management</h4>
+
+                    <p>
+                        Add, update, search and manage
+                        student information from one place.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Batch Management -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <h4>Batch Management</h4>
+
+                    <p>
+                        Organize students into batches
+                        and manage batch information easily.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Attendance -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-calendar2-check-fill"></i>
+                    </div>
+
+                    <h4>Attendance</h4>
+
+                    <p>
+                        Record attendance and calculate
+                        student attendance percentage.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Tests & Grades -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+
+                    <h4>Tests & Grades</h4>
+
+                    <p>
+                        Record test marks and automatically
+                        calculate student grades.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Projects -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-kanban-fill"></i>
+                    </div>
+
+                    <h4>Projects</h4>
+
+                    <p>
+                        Manage student projects, technologies,
+                        deadlines and scores.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Certifications -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+
+                    <h4>Certifications</h4>
+
+                    <p>
+                        Provide and manage certification
+                        information for students.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= STUDENT DASHBOARD SECTION ================= -->
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+
+            <div class="col-lg-6">
+
+                <span class="section-badge">
+                    For Students
+                </span>
+
+                <h2 class="section-title">
+                    Your Learning,
+                    All in One Place.
+                </h2>
+
+                <p class="section-text">
+
+                    Students can securely login and
+                    access their personal dashboard.
+
+                    View profile, batch, attendance,
+                    tests, grades, projects and
+                    certifications easily.
+
+                </p>
+
+
+                <div class="dashboard-list">
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Personal Student Profile
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Batch Information
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Attendance Percentage
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Test & Grade Records
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Projects & Certifications
+                    </div>
+
+                </div>
+
+
+                <a href="/student_login"
+                   class="btn btn-primary mt-4">
+
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                    Student Login
+
+                </a>
+
+            </div>
+
+
+            <div class="col-lg-6 mt-5 mt-lg-0">
+
+                <div class="dashboard-box">
+
+                    <i class="bi bi-speedometer2"></i>
+
+                    <h3>
+                        Student Dashboard
+                    </h3>
+
+                    <p>
+                        View your complete academic
+                        information from one dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ADMIN SECTION ================= -->
+
+<section class="admin-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+
+            <div class="col-lg-6 order-lg-2">
+
+                <span class="section-badge">
+                    For Administration
+                </span>
+
+                <h2 class="section-title">
+                    Powerful Admin Management
+                </h2>
+
+                <p class="section-text">
+
+                    Administrators can manage students,
+                    batches, attendance, tests, projects,
+                    certifications and reports from one
+                    centralized dashboard.
+
+                </p>
+
+
+                <div class="dashboard-list">
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Student Management
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Batch Management
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Attendance Management
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Tests & Grades
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Reports & Messages
+                    </div>
+
+                </div>
+
+
+                <a href="/admin_login"
+                   class="btn btn-primary mt-4">
+
+                    <i class="bi bi-shield-lock-fill me-2"></i>
+
+                    Admin Login
+
+                </a>
+
+            </div>
+
+
+            <div class="col-lg-6 order-lg-1 mt-5 mt-lg-0">
+
+                <div class="admin-box">
+
+                    <i class="bi bi-speedometer"></i>
+
+                    <h3>
+                        Admin Dashboard
+                    </h3>
+
+                    <p>
+                        Manage your complete coaching
+                        class system efficiently.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section">
+
+    <div class="container text-center">
+
+        <div class="cta-box">
+
+            <i class="bi bi-rocket-takeoff-fill cta-icon"></i>
+
+            <h2>
+                Ready to Manage Your Coaching Classes?
+            </h2>
+
+            <p>
+                Get started with a simple and efficient
+                student management system.
+            </p>
+
+
+            <div class="mt-4">
+
+                <a href="/student_login"
+                   class="btn btn-light btn-lg me-2">
+
+                    <i class="bi bi-person-fill me-2"></i>
+
+                    Student Login
+
+                </a>
+
+
+                <a href="/admin_login"
+                   class="btn btn-outline-light btn-lg">
+
+                    <i class="bi bi-shield-lock me-2"></i>
+
+                    Admin Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= HOME PAGE CSS ================= -->
+
+<style>
+
+    body {
+        background: #f8fafc;
+    }
+
+
+    /* Hero */
+
+    .hero-section {
+        padding: 90px 0;
+        background: linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+    }
+
+
+    .hero-badge,
+    .section-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 30px;
+        background: #dbeafe;
+        color: #2563eb;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+
+    .hero-title {
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #111827;
+    }
+
+
+    .hero-title span {
+        display: block;
+        color: #2563eb;
+    }
+
+
+    .hero-text {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #6b7280;
+        max-width: 650px;
+    }
+
+
+    .hero-icon {
+        width: 280px;
+        height: 280px;
+        margin: auto;
+        border-radius: 50%;
+        background: #dbeafe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 130px;
+        color: #2563eb;
+        box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+    }
+
+
+
+    /* Stats */
+
+    .stats-section {
+        padding: 70px 0;
+        background: white;
+    }
+
+
+    .stat-card {
+        text-align: center;
+        padding: 30px 20px;
+        height: 100%;
+    }
+
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        margin: auto;
+        margin-bottom: 20px;
+        border-radius: 18px;
+        background: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+    }
+
+
+    .stat-card h4 {
+        font-weight: 700;
+        color: #111827;
+    }
+
+
+    .stat-card p {
+        color: #6b7280;
+    }
+
+
+
+    /* Features */
+
+    .features-section {
+        padding: 90px 0;
+    }
+
+
+    .section-title {
+        margin-top: 15px;
+        font-size: 38px;
+        font-weight: 800;
+        color: #111827;
+    }
+
+
+    .section-text {
+        color: #6b7280;
+        line-height: 1.7;
+        font-size: 17px;
+    }
+
+
+    .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        height: 100%;
+        border: 1px solid #e5e7eb;
+        transition: 0.3s;
+    }
+
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        background: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 20px;
+    }
+
+
+    .feature-card h4 {
+        font-weight: 700;
+        color: #111827;
+    }
+
+
+    .feature-card p {
+        color: #6b7280;
+        line-height: 1.6;
+    }
+
+
+
+    /* Dashboard Sections */
+
+    .dashboard-section,
+    .admin-section {
+        padding: 90px 0;
+        background: white;
+    }
+
+
+    .admin-section {
+        background: #f8fafc;
+    }
+
+
+    .dashboard-list {
+        margin-top: 25px;
+    }
+
+
+    .dashboard-list div {
+        margin-bottom: 13px;
+        color: #374151;
+        font-weight: 500;
+    }
+
+
+    .dashboard-list i {
+        color: #2563eb;
+        margin-right: 10px;
+    }
+
+
+    .dashboard-box,
+    .admin-box {
+        padding: 60px 30px;
+        text-align: center;
+        border-radius: 25px;
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+
+    .dashboard-box i,
+    .admin-box i {
+        font-size: 80px;
+        margin-bottom: 20px;
+    }
+
+
+    .dashboard-box h3,
+    .admin-box h3 {
+        font-weight: 700;
+        color: #111827;
+    }
+
+
+    .dashboard-box p,
+    .admin-box p {
+        color: #6b7280;
+    }
+
+
+
+    /* CTA */
+
+    .cta-section {
+        padding: 80px 0;
+        background: #f8fafc;
+    }
+
+
+    .cta-box {
+        padding: 70px 30px;
+        border-radius: 25px;
+        background: linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+        color: white;
+        box-shadow: 0 20px 50px rgba(37, 99, 235, 0.2);
+    }
+
+
+    .cta-icon {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+
+    .cta-box h2 {
+        font-size: 36px;
+        font-weight: 800;
+    }
+
+
+    .cta-box p {
+        font-size: 17px;
+        opacity: 0.9;
+    }
+
+
+
+    /* Mobile */
+
+    @media (max-width: 768px) {
+
+        .hero-section {
+            padding: 60px 0;
+        }
+
+
+        .hero-title {
+            font-size: 38px;
+        }
+
+
+        .hero-text {
+            font-size: 16px;
+        }
+
+
+        .hero-icon {
+            width: 210px;
+            height: 210px;
+            font-size: 90px;
+        }
+
+
+        .section-title {
+            font-size: 30px;
+        }
+
+
+        .cta-box h2 {
+            font-size: 28px;
+        }
+
+
+        .cta-box .btn {
+            margin-bottom: 10px;
+        }
+
+    }
+
+</style>
+
+
+{% endblock %}

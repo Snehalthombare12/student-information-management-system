@@ -1,0 +1,155 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Add Project{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">Add Project</h2>
+    <p class="text-muted mb-0">
+        Create and assign a project.
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm" style="border-radius:16px;">
+
+    <div class="card-body p-4">
+
+        <form method="POST">
+
+            <div class="row g-4">
+
+                <!-- Assign To -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Assign To
+                    </label>
+
+                    <select name="assign_to"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Select Student
+                        </option>
+
+                        <option value="all">
+                            All Students
+                        </option>
+
+                        {% for student in students %}
+
+                        <option value="{{ student[0] }}">
+                            {{ student[1] }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Project Name -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Project Name
+                    </label>
+
+                    <input type="text"
+                           name="project_name"
+                           class="form-control"
+                           placeholder="Enter project name"
+                           required>
+
+                </div>
+
+
+                <!-- Technology -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Technology
+                    </label>
+
+                    <input type="text"
+                           name="technology"
+                           class="form-control"
+                           placeholder="Example: Python, Flask, MySQL">
+
+                </div>
+
+
+                <!-- Deadline -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Deadline
+                    </label>
+
+                    <input type="date"
+                           name="deadline"
+                           class="form-control">
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="col-12">
+
+                    <label class="form-label fw-semibold">
+                        Description
+                    </label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter project description"></textarea>
+
+                </div>
+
+
+                <!-- Score -->
+                <div class="col-md-6">
+
+                    <label class="form-label fw-semibold">
+                        Score
+                    </label>
+
+                    <input type="text"
+                           name="score"
+                           class="form-control"
+                           placeholder="Enter score">
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+                <a href="/projects"
+                   class="btn btn-light border px-4">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary px-4">
+
+                    <i class="fa-solid fa-plus me-2"></i>
+                    Add Project
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

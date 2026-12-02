@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Edit Course - Student Management System{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Edit Course</h2>
+        <p class="text-muted mb-0">Update course information</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Course Name</label>
+                    <input type="text"
+                           name="course_name"
+                           class="form-control"
+                           value="{{ course[1] }}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Duration</label>
+                    <input type="text"
+                           name="duration"
+                           class="form-control"
+                           value="{{ course[2] }}"
+                           required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea name="description"
+                              class="form-control"
+                              rows="4"
+                              required>{{ course[3] }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-warning">
+                    <i class="bi bi-pencil-square"></i>
+                    Update Course
+                </button>
+
+                <a href="/courses" class="btn btn-secondary ms-2">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,543 @@
+{% extends "website/base.html" %}
+
+{% block title %}
+Batches - Student Management System
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="batches-header">
+
+    <div class="container">
+
+        <span class="header-badge">
+            <i class="bi bi-people-fill me-2"></i>
+            Coaching Batches
+        </span>
+
+        <h1>
+            Our Batches
+        </h1>
+
+        <p>
+            Explore our available coaching batches
+            and choose the right learning program.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BATCHES ================= -->
+
+<section class="batches-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-badge">
+                Available Batches
+            </span>
+
+            <h2 class="section-title">
+                Choose Your Learning Batch
+            </h2>
+
+            <p class="section-text">
+                Join a suitable batch and start your
+                learning journey with us.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Python Batch -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="batch-card">
+
+                    <div class="batch-icon">
+
+                        <i class="bi bi-code-slash"></i>
+
+                    </div>
+
+                    <h3>
+                        Python Batch
+                    </h3>
+
+                    <p class="batch-description">
+
+                        Learn Python programming from
+                        basic concepts to practical
+                        application development.
+
+                    </p>
+
+
+                    <div class="batch-info">
+
+                        <div>
+                            <i class="bi bi-book-fill"></i>
+                            <span>Python Programming</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-clock-fill"></i>
+                            <span>Flexible Timing</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-people-fill"></i>
+                            <span>Limited Students</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Full Stack Batch -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="batch-card">
+
+                    <div class="batch-icon">
+
+                        <i class="bi bi-globe2"></i>
+
+                    </div>
+
+                    <h3>
+                        Full Stack Development Batch
+                    </h3>
+
+                    <p class="batch-description">
+
+                        Learn frontend and backend
+                        technologies and build complete
+                        web applications.
+
+                    </p>
+
+
+                    <div class="batch-info">
+
+                        <div>
+                            <i class="bi bi-code-square"></i>
+                            <span>Web Development</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-database-fill"></i>
+                            <span>Database Management</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-people-fill"></i>
+                            <span>Limited Students</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Programming Batch -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="batch-card">
+
+                    <div class="batch-icon">
+
+                        <i class="bi bi-terminal-fill"></i>
+
+                    </div>
+
+                    <h3>
+                        Programming Fundamentals
+                    </h3>
+
+                    <p class="batch-description">
+
+                        Build strong programming fundamentals
+                        through logical thinking and
+                        problem solving.
+
+                    </p>
+
+
+                    <div class="batch-info">
+
+                        <div>
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <span>Programming Basics</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-code-slash"></i>
+                            <span>Practical Coding</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-people-fill"></i>
+                            <span>Limited Students</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= INFORMATION ================= -->
+
+<section class="batch-info-section">
+
+    <div class="container">
+
+        <div class="info-box">
+
+            <div class="info-icon">
+
+                <i class="bi bi-info-circle-fill"></i>
+
+            </div>
+
+            <div>
+
+                <h4>
+                    Want to Join a Batch?
+                </h4>
+
+                <p>
+                    Contact us for batch availability,
+                    timings and admission information.
+                </p>
+
+                <a href="/contact"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-envelope-fill me-2"></i>
+
+                    Contact Us
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CSS ================= -->
+
+<style>
+
+    .batches-header {
+
+        background: linear-gradient(
+            135deg,
+            #0d6efd,
+            #084298
+        );
+
+        color: white;
+
+        padding: 70px 20px;
+
+        text-align: center;
+
+    }
+
+
+    .header-badge {
+
+        display: inline-block;
+
+        padding: 8px 18px;
+
+        border-radius: 30px;
+
+        background: rgba(255,255,255,0.15);
+
+        font-weight: 600;
+
+        font-size: 14px;
+
+    }
+
+
+    .batches-header h1 {
+
+        font-size: 44px;
+
+        font-weight: 800;
+
+        margin-top: 18px;
+
+    }
+
+
+    .batches-header p {
+
+        font-size: 18px;
+
+        margin-top: 10px;
+
+        opacity: 0.9;
+
+    }
+
+
+    .batches-section {
+
+        padding: 80px 0;
+
+    }
+
+
+    .batch-card {
+
+        background: white;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 20px;
+
+        padding: 32px;
+
+        height: 100%;
+
+        transition: 0.3s;
+
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+
+    }
+
+
+    .batch-card:hover {
+
+        transform: translateY(-8px);
+
+        box-shadow: 0 15px 35px rgba(0,0,0,0.10);
+
+    }
+
+
+    .batch-icon {
+
+        width: 70px;
+
+        height: 70px;
+
+        border-radius: 18px;
+
+        background: #eff6ff;
+
+        color: #0d6efd;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 32px;
+
+        margin-bottom: 22px;
+
+    }
+
+
+    .batch-card h3 {
+
+        font-size: 23px;
+
+        font-weight: 700;
+
+        color: #111827;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .batch-description {
+
+        color: #6b7280;
+
+        line-height: 1.7;
+
+        min-height: 85px;
+
+    }
+
+
+    .batch-info {
+
+        border-top: 1px solid #e5e7eb;
+
+        margin-top: 25px;
+
+        padding-top: 20px;
+
+    }
+
+
+    .batch-info div {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 12px;
+
+        color: #374151;
+
+        font-size: 14px;
+
+    }
+
+
+    .batch-info i {
+
+        color: #0d6efd;
+
+    }
+
+
+    .batch-info-section {
+
+        padding: 20px 0 80px;
+
+    }
+
+
+    .info-box {
+
+        background: #eff6ff;
+
+        border-radius: 20px;
+
+        padding: 35px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 25px;
+
+    }
+
+
+    .info-icon {
+
+        min-width: 65px;
+
+        height: 65px;
+
+        border-radius: 16px;
+
+        background: white;
+
+        color: #0d6efd;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 28px;
+
+    }
+
+
+    .info-box h4 {
+
+        font-weight: 700;
+
+        color: #111827;
+
+    }
+
+
+    .info-box p {
+
+        color: #6b7280;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    @media (max-width: 768px) {
+
+        .batches-header {
+
+            padding: 55px 15px;
+
+        }
+
+
+        .batches-header h1 {
+
+            font-size: 34px;
+
+        }
+
+
+        .batches-section {
+
+            padding: 55px 15px;
+
+        }
+
+
+        .info-box {
+
+            flex-direction: column;
+
+            text-align: center;
+
+        }
+
+    }
+
+</style>
+
+
+{% endblock %}

@@ -1,0 +1,213 @@
+{% extends "student/base.html" %}
+
+{% block title %}Attendance | Student Portal{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">My Attendance</h2>
+    <p class="text-muted mb-0">
+        Check your attendance percentage and attendance history.
+    </p>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius:16px;">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Total Lectures
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total }}
+                        </h2>
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                         style="background:#dbeafe;color:#2563eb;">
+                        <i class="fa-solid fa-calendar-days fa-lg"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius:16px;">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Present
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ present }}
+                        </h2>
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                         style="background:#dcfce7;color:#16a34a;">
+                        <i class="fa-solid fa-circle-check fa-lg"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius:16px;">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted mb-2 small">
+                            Attendance
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ percentage }}%
+                        </h2>
+                    </div>
+
+                    <div class="rounded-3 p-3"
+                         style="background:#fef3c7;color:#d97706;">
+                        <i class="fa-solid fa-chart-pie fa-lg"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Attendance History -->
+<div class="card border-0 shadow-sm"
+     style="border-radius:16px;">
+
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h5 class="fw-bold mb-1">
+                    Attendance History
+                </h5>
+
+                <p class="text-muted small mb-0">
+                    Your complete attendance record.
+                </p>
+            </div>
+
+            <div class="rounded-3 p-3"
+                 style="background:#eff6ff;color:#2563eb;">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+        </div>
+
+
+        {% if attendance_records %}
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in attendance_records %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            {{ record[1] }}
+                        </td>
+
+                        <td>
+
+                            {% if record[2] == "Present" %}
+
+                                <span class="badge rounded-pill px-3 py-2"
+                                      style="background:#dcfce7;color:#15803d;">
+                                    <i class="fa-solid fa-check me-1"></i>
+                                    Present
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge rounded-pill px-3 py-2"
+                                      style="background:#fee2e2;color:#dc2626;">
+                                    <i class="fa-solid fa-xmark me-1"></i>
+                                    Absent
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center py-5">
+
+            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center"
+                 style="width:70px;height:70px;background:#eff6ff;color:#2563eb;">
+
+                <i class="fa-solid fa-calendar-xmark fa-2x"></i>
+
+            </div>
+
+            <h5 class="fw-bold">
+                No Attendance Records
+            </h5>
+
+            <p class="text-muted mb-0">
+                Your attendance records will appear here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "student/base.html" %}
+
+{% block title %}My Certifications | Student Portal{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">My Certifications</h2>
+    <p class="text-muted mb-0">
+        View your certificates and completed courses.
+    </p>
+</div>
+
+{% if certifications %}
+
+<div class="row g-4">
+
+    {% for certificate in certifications %}
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius:16px;">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex align-items-start">
+
+                    <div class="rounded-3 p-3 me-3"
+                         style="background:#fef3c7;color:#d97706;">
+                        <i class="fa-solid fa-award fa-lg"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+
+                        <h5 class="fw-bold mb-1">
+                            {{ certificate[2] }}
+                        </h5>
+
+                        <p class="text-muted mb-3">
+                            {{ certificate[3] }}
+                        </p>
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <i class="fa-solid fa-calendar-days me-2"
+                               style="color:#2563eb;"></i>
+
+                            <div>
+                                <small class="text-muted d-block">
+                                    Issue Date
+                                </small>
+
+                                <span class="fw-semibold">
+                                    {{ certificate[4] }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        {% if certificate[5] %}
+
+                        <div>
+                            <span class="badge rounded-pill px-3 py-2"
+                                  style="background:#dcfce7;color:#15803d;">
+                                <i class="fa-solid fa-circle-check me-1"></i>
+                                Certificate Available
+                            </span>
+                        </div>
+
+                        {% else %}
+
+                        <div>
+                            <span class="badge rounded-pill px-3 py-2"
+                                  style="background:#f1f5f9;color:#64748b;">
+                                Certificate Not Available
+                            </span>
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="card border-0 shadow-sm"
+     style="border-radius:16px;">
+
+    <div class="card-body text-center py-5">
+
+        <div class="rounded-circle mx-auto mb-3
+                    d-flex align-items-center justify-content-center"
+             style="width:75px;height:75px;
+                    background:#fef3c7;color:#d97706;">
+
+            <i class="fa-solid fa-award fa-2x"></i>
+
+        </div>
+
+        <h5 class="fw-bold">
+            No Certifications Available
+        </h5>
+
+        <p class="text-muted mb-0">
+            Your certificates will appear here.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

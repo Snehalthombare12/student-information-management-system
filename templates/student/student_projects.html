@@ -1,0 +1,162 @@
+{% extends "student/base.html" %}
+
+{% block title %}My Projects | Student Portal{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">My Projects</h2>
+    <p class="text-muted mb-0">
+        View your assigned projects and submission details.
+    </p>
+</div>
+
+{% if projects %}
+
+<div class="row g-4">
+
+    {% for project in projects %}
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm h-100"
+             style="border-radius:16px;">
+
+            <div class="card-body p-4">
+
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="rounded-3 p-3 me-3"
+                             style="background:#dbeafe;color:#2563eb;">
+                            <i class="fa-solid fa-folder-open fa-lg"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                {{ project[1] }}
+                            </h5>
+
+                            <small class="text-muted">
+                                {{ project[2] }}
+                            </small>
+                        </div>
+
+                    </div>
+
+                    {% if project[5] %}
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background:#dcfce7;color:#15803d;">
+                        Score: {{ project[5] }}
+                    </span>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="mb-4">
+
+                    <p class="text-muted mb-0">
+                        {{ project[3] }}
+                    </p>
+
+                </div>
+
+
+                <!-- Deadline -->
+                <div class="d-flex align-items-center mb-3">
+
+                    <div class="rounded-3 p-2 me-3"
+                         style="background:#fef3c7;color:#d97706;">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted d-block">
+                            Deadline
+                        </small>
+
+                        <span class="fw-semibold">
+                            {{ project[4] }}
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- Submission -->
+                <div class="d-flex align-items-center">
+
+                    <div class="rounded-3 p-2 me-3"
+                         style="background:#ede9fe;color:#7c3aed;">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                    </div>
+
+                    <div>
+                        <small class="text-muted d-block">
+                            Submission
+                        </small>
+
+                        {% if project[6] %}
+
+                            <span class="fw-semibold">
+                                {{ project[6] }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                Not submitted
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<!-- No Projects -->
+<div class="card border-0 shadow-sm"
+     style="border-radius:16px;">
+
+    <div class="card-body text-center py-5">
+
+        <div class="rounded-circle mx-auto mb-3
+                    d-flex align-items-center justify-content-center"
+             style="width:75px;height:75px;
+                    background:#eff6ff;color:#2563eb;">
+
+            <i class="fa-solid fa-folder-open fa-2x"></i>
+
+        </div>
+
+        <h5 class="fw-bold">
+            No Projects Assigned
+        </h5>
+
+        <p class="text-muted mb-0">
+            Your assigned projects will appear here.
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

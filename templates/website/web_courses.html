@@ -1,0 +1,319 @@
+{% extends "website/base.html" %}
+
+{% block title %}
+Courses - Student Management System
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Page Header -->
+
+<section class="courses-header">
+
+    <div class="container">
+
+        <h1>Our Courses</h1>
+
+        <p>
+            Explore the courses available in our coaching classes.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Courses Section -->
+
+<section class="courses-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-badge">
+                Our Courses
+            </span>
+
+            <h2 class="section-title">
+                Available Courses
+            </h2>
+
+            <p class="section-text">
+                Choose from our available coaching programs
+                and improve your learning skills.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Python -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <h4>Python Programming</h4>
+
+                    <p>
+                        Learn Python programming from basics
+                        to advanced concepts with practical
+                        examples and projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Full Stack -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        <i class="bi bi-globe2"></i>
+                    </div>
+
+                    <h4>Full Stack Development</h4>
+
+                    <p>
+                        Learn HTML, CSS, JavaScript, Bootstrap,
+                        Node.js, Express.js and MySQL for
+                        full stack web development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Web Development -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        <i class="bi bi-window-stack"></i>
+                    </div>
+
+                    <h4>Web Development</h4>
+
+                    <p>
+                        Build responsive and modern websites
+                        using HTML, CSS, JavaScript and
+                        Bootstrap.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Database -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        <i class="bi bi-database-fill"></i>
+                    </div>
+
+                    <h4>Database Management</h4>
+
+                    <p>
+                        Learn MySQL database concepts,
+                        queries, tables, relationships and
+                        database management.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Programming -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        <i class="bi bi-terminal-fill"></i>
+                    </div>
+
+                    <h4>Programming Fundamentals</h4>
+
+                    <p>
+                        Build strong programming fundamentals
+                        through logical thinking, problem
+                        solving and practical coding.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Software Testing -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        <i class="bi bi-check2-circle"></i>
+                    </div>
+
+                    <h4>Software Testing</h4>
+
+                    <p>
+                        Learn software testing concepts,
+                        test cases, bug identification and
+                        basic testing techniques.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+    .courses-header {
+        background: linear-gradient(
+            135deg,
+            #0d6efd,
+            #084298
+        );
+
+        color: white;
+
+        padding: 70px 20px;
+
+        text-align: center;
+    }
+
+
+    .courses-header h1 {
+        font-size: 42px;
+        font-weight: 700;
+    }
+
+
+    .courses-header p {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+
+    .courses-section {
+        padding: 80px 0;
+    }
+
+
+    .course-card {
+        background: white;
+
+        border: 1px solid #e5e7eb;
+
+        border-radius: 18px;
+
+        padding: 30px;
+
+        height: 100%;
+
+        text-align: center;
+
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+        transition: 0.3s;
+    }
+
+
+    .course-card:hover {
+        transform: translateY(-8px);
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+    }
+
+
+    .course-icon {
+        width: 70px;
+
+        height: 70px;
+
+        margin: 0 auto 20px;
+
+        border-radius: 18px;
+
+        background: #eff6ff;
+
+        color: #0d6efd;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 32px;
+    }
+
+
+    .course-card h4 {
+        font-weight: 700;
+
+        margin-bottom: 12px;
+
+        color: #111827;
+    }
+
+
+    .course-card p {
+        color: #6b7280;
+
+        line-height: 1.6;
+    }
+
+
+    @media (max-width: 768px) {
+
+        .courses-header {
+            padding: 50px 15px;
+        }
+
+
+        .courses-header h1 {
+            font-size: 32px;
+        }
+
+
+        .courses-section {
+            padding: 50px 15px;
+        }
+
+    }
+
+</style>
+
+
+{% endblock %}
